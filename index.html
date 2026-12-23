@@ -1182,6 +1182,10 @@ function setThumb(id,src,el){document.getElementById('tm-'+id).src=src;el.closes
 function showCat(cat,el){document.querySelectorAll('.products-section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));document.getElementById('cat-'+cat).classList.add('active');el.classList.add('active');}
 function goToCat(cat){const tab=document.querySelector(`.cat-tab[onclick*="'${cat}'"]`);if(tab)showCat(cat,tab);document.getElementById('products').scrollIntoView({behavior:'smooth'});}
 
+// מספרים, מידות ויחידות מוצגים משמאל לימין בתוך טקסט עברי (אחרת 562×490 מוצג הפוך)
+function ltrFix(v){return String(v).replace(/([A-Za-z]) (– )?(\d+) (?=[א-ת])/g,'$1 $2\u200f$3 ').replace(/[A-Za-z0-9Ø°%]+(?:\s*[×.,\/+–-]?\s*\(?[A-Za-z0-9Ø°%]+\)?)*\+*/g,m=>`<bdi dir="ltr">${m}</bdi>`);}
+document.querySelectorAll('.prod-specs-preview,.innova-specs').forEach(el=>{el.innerHTML=ltrFix(el.textContent);});
+
 function openModal(id){
   const p=PRODUCTS[id];if(!p)return;
   document.getElementById('mCat').textContent=p.cat;
@@ -1191,7 +1195,7 @@ function openModal(id){
   document.getElementById('mThumbs').innerHTML=th;
   currentDrawingUrl=p.drawing||null;
   document.getElementById('mDrawingBtn').style.display=p.drawing?'flex':'none';
-  let sp='';p.specs.forEach(([l,v])=>{sp+=`<tr><td>${l}</td><td>${v}</td></tr>`;});
+  let sp='';p.specs.forEach(([l,v])=>{sp+=`<tr><td>${l}</td><td>${ltrFix(v)}</td></tr>`;});
   document.getElementById('mSpecs').innerHTML=sp;
   let dl='';
   if(p.downloads&&p.downloads.length>0){
