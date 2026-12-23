@@ -982,19 +982,11 @@ footer{background:var(--dark);color:rgba(255,255,255,0.55);padding:90px 60px 40p
     <h2>נשמח <em>לשמוע</em><br>מכם</h2>
     <p>פרו דינמיק — היבואן הבלעדי של AIRFORCE בישראל. מוכרים ומתקינים בכל רחבי הארץ. שלחו מייל ונחזור אליכם תוך 24 שעות.</p>
     <div class="contact-det">
-      <div class="det-icon">📞</div>
-      <div><div class="det-label">טלפון</div><div class="det-val"><a href="tel:0000000000" style="color:var(--ink);text-decoration:none">TODO: מספר טלפון</a></div></div>
-    </div>
-    <div class="contact-det">
       <div class="det-icon">✉️</div>
       <div>
         <div class="det-label">אימייל</div>
-        <div class="det-val"><a href="mailto:infoairforce@gmail.com" style="color:var(--ink);text-decoration:none">infoairforce@gmail.com</a></div>
+        <div class="det-val"><a href="mailto:prodynimictrade@gmail.com" style="color:var(--ink);text-decoration:none">prodynimictrade@gmail.com</a></div>
       </div>
-    </div>
-    <div class="contact-det">
-      <div class="det-icon">📍</div>
-      <div><div class="det-label">כתובת</div><div class="det-val">הברזל 2, תל אביב</div></div>
     </div>
     <div class="contact-det">
       <div class="det-icon">🕐</div>
@@ -1003,14 +995,14 @@ footer{background:var(--dark);color:rgba(255,255,255,0.55);padding:90px 60px 40p
   </div>
   <form class="contact-form" onsubmit="submitForm(event)">
     <div class="form-row">
-      <div class="form-group"><label>שם פרטי</label><input type="text" placeholder="ישראל"></div>
-      <div class="form-group"><label>שם משפחה</label><input type="text" placeholder="ישראלי"></div>
+      <div class="form-group"><label for="cfFirst">שם פרטי</label><input id="cfFirst" name="first" required autocomplete="given-name" type="text" placeholder="ישראל"></div>
+      <div class="form-group"><label for="cfLast">שם משפחה</label><input id="cfLast" name="last" autocomplete="family-name" type="text" placeholder="ישראלי"></div>
     </div>
-    <div class="form-group"><label>אימייל</label><input type="email" placeholder="example@gmail.com"></div>
+    <div class="form-group"><label for="cfEmail">אימייל</label><input id="cfEmail" name="email" required autocomplete="email" type="email" placeholder="example@gmail.com"></div>
     <div class="form-group">
-      <label>מוצר מעניין</label>
-      <select>
-        <option>בחר מוצר...</option>
+      <label for="cfProduct">מוצר מעניין</label>
+      <select id="cfProduct" name="product">
+        <option value="">בחר מוצר...</option>
         <option>קולטי אדים לאי מטבח</option>
         <option>קולטי אדים לקיר</option>
         <option>קולטי תקרה</option>
@@ -1020,8 +1012,10 @@ footer{background:var(--dark);color:rgba(255,255,255,0.55);padding:90px 60px 40p
         <option>ייעוץ כללי</option>
       </select>
     </div>
-    <div class="form-group"><label>הודעה</label><textarea placeholder="ספרו לנו על המטבח שלכם — גודל, סגנון, תקציב. נתאים לכם את הפתרון המושלם..."></textarea></div>
+    <div class="form-group"><label for="cfMsg">הודעה</label><textarea id="cfMsg" name="message" required placeholder="ספרו לנו על המטבח שלכם — גודל, סגנון, תקציב. נתאים לכם את הפתרון המושלם..."></textarea></div>
+    <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
     <button type="submit" class="btn-submit">שלח פנייה</button>
+    <div id="formStatus" role="status" aria-live="polite" style="font-size:15px;line-height:1.7;color:var(--ink)"></div>
   </form>
 </section>
 
@@ -1030,9 +1024,7 @@ footer{background:var(--dark);color:rgba(255,255,255,0.55);padding:90px 60px 40p
     <div>
       <img src="https://airforcespa.it/wp-content/uploads/airforcespa_logo.svg" class="footer-logo" alt="Airforce">
       <p class="footer-about">פרו דינמיק — היבואן הבלעדי של AIRFORCE ITALY בישראל. מביאים לכם את הטוב ביותר בעיצוב ובטכנולוגיה האיטלקית.</p>
-      <div style="margin-top:20px;font-size:13px"><a href="tel:0000000000" style="color:#fff;text-decoration:none">📞 TODO: מספר טלפון</a></div>
-      <div style="margin-top:8px;font-size:13px"><a href="mailto:infoairforce@gmail.com" style="color:#fff;text-decoration:none">✉ infoairforce@gmail.com</a></div>
-      <div style="margin-top:8px;font-size:12px;color:rgba(255,255,255,0.4)">📍 הברזל 2, תל אביב</div>
+      <div style="margin-top:20px;font-size:13px"><a href="mailto:prodynimictrade@gmail.com" style="color:#fff;text-decoration:none">✉ prodynimictrade@gmail.com</a></div>
     </div>
     <div class="footer-col">
       <h4>קולטי אדים</h4>
@@ -1216,7 +1208,26 @@ function openDrawing(){if(currentDrawingUrl)window.open(currentDrawingUrl,'_blan
 function switchTab(tab,el){document.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.modal-panel').forEach(p=>p.classList.remove('active'));el.classList.add('active');document.getElementById('panel-'+tab).classList.add('active');}
 function closeModal(){document.getElementById('modal').classList.remove('active');document.body.style.overflow='';}
 function closeModalOuter(e){if(e.target===document.getElementById('modal'))closeModal();}
-function submitForm(e){e.preventDefault();alert('תודה! פנייתך התקבלה.\nניצור איתך קשר תוך 24 שעות.');}
+const CONTACT_EMAIL='prodynimictrade@gmail.com';
+async function submitForm(e){
+  e.preventDefault();
+  const f=e.target,d=new FormData(f),st=document.getElementById('formStatus'),btn=f.querySelector('.btn-submit');
+  if(btn.disabled)return;
+  const name=(d.get('first')+' '+d.get('last')).trim();
+  btn.disabled=true;btn.textContent='שולח...';st.textContent='';
+  const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+CONTACT_EMAIL,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({'שם':name,email:d.get('email'),'מוצר':d.get('product')||'לא נבחר','הודעה':d.get('message'),_subject:'פנייה חדשה מאתר AIRFORCE — '+name,_replyto:d.get('email'),_template:'table',_honey:d.get('_honey')})});
+    const j=await r.json();
+    if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);
+    f.reset();st.textContent='תודה! פנייתך נשלחה. ניצור איתך קשר תוך 24 שעות.';
+  }catch(err){
+    console.warn('contact form:',err);
+    const body='שם: '+name+'\nמוצר: '+(d.get('product')||'לא נבחר')+'\n\n'+d.get('message');
+    st.textContent='השליחה לא הצליחה. אפשר לפנות אלינו ישירות: ';
+    const a=document.createElement('a');a.href='mailto:'+CONTACT_EMAIL+'?subject='+encodeURIComponent('פנייה מאתר AIRFORCE')+'&body='+encodeURIComponent(body);a.textContent=CONTACT_EMAIL;a.dir='ltr';a.style.color='inherit';st.appendChild(a);
+  }finally{clearTimeout(tm);btn.disabled=false;btn.textContent='שלח פנייה';}
+}
 
 window.addEventListener('scroll',()=>{document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>50);});
 
