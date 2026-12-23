@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AIRFORCE | קולטי אדים וכיריים | ישראל</title>
+<link rel="preconnect" href="https://airforcespa.it">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -58,10 +59,27 @@ nav.scrolled{top:0;box-shadow:0 4px 30px rgba(0,0,0,0.06)}
 .nav-overlay.open{display:block}
 
 /* HERO */
-.hero{height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-top:112px}
+.hero{height:calc(100vh - 112px);min-height:520px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;margin-top:112px}
 .hero-bg{position:absolute;inset:0;background-color:#111}
-.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.35) 0%,rgba(0,0,0,0.05) 35%,rgba(0,0,0,0.1) 65%,rgba(0,0,0,0.55) 100%)}
+.hf{position:absolute;inset:0;overflow:hidden}
+.hf-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease;will-change:opacity,transform}
+.hf-shot.on{opacity:1;z-index:1}
+.hf-shot.run{animation:9s cubic-bezier(.25,.1,.4,1) forwards}
+.hf-a.run{animation-name:hfA}.hf-b.run{animation-name:hfB}.hf-c.run{animation-name:hfC}
+@keyframes hfA{from{transform:scale(1.02)}to{transform:scale(1.13)}}
+@keyframes hfB{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+@keyframes hfC{from{transform:scale(1.12) translateX(2%)}to{transform:scale(1.12) translateX(-2%)}}
+.hf-paused .hf-shot{animation-play-state:paused}
+.hf-cap{position:absolute;z-index:3;right:60px;bottom:34px;color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:3px;transition:opacity .5s;font-size:16px;font-weight:500}
+.hf-cap bdi{font-size:12px;font-weight:400;letter-spacing:2px;color:rgba(255,255,255,.75);text-align:right}
+.hf-cap.out{opacity:0}
+.hf-cap:focus-visible,.hf-ctl button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.hf-ctl{position:absolute;z-index:3;left:60px;bottom:34px;display:flex;align-items:center;gap:14px}
+.hf-ctl button{width:36px;height:36px;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.25);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.hf-bars{display:flex;gap:6px}
+.hf-bars i{width:26px;height:2px;background:rgba(255,255,255,.35);transition:background .5s}
+.hf-bars i.on{background:#fff}
+.hero-overlay{z-index:2;position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.2) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0.25) 58%,rgba(0,0,0,0.78) 100%)}
 .hero-content{position:absolute;z-index:2;left:0;right:0;bottom:0;text-align:center;color:white;max-width:640px;margin:0 auto;padding:0 24px 72px}
 .hero-tag{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:rgba(255,255,255,0.85);margin-bottom:18px;font-weight:500;opacity:0;animation:fadeUp 1s 0.3s forwards}
 .hero-title{font-family:'Heebo',sans-serif;font-size:clamp(24px,3vw,32px);font-weight:300;line-height:1.3;letter-spacing:0;margin-bottom:28px;opacity:0;animation:fadeUp 1s 0.6s forwards}
@@ -72,8 +90,6 @@ nav.scrolled{top:0;box-shadow:0 4px 30px rgba(0,0,0,0.06)}
 .btn-gold:hover{background:transparent;color:#fff}
 .btn-outline-w{background:transparent;color:white;padding:16px 44px;font-size:14px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,255,255,0.5);transition:all 0.3s;display:inline-block;font-family:'Heebo',sans-serif;font-weight:700}
 .btn-outline-w:hover{border-color:#fff;background:rgba(255,255,255,0.1)}
-.hero-scroll{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.55);font-size:10px;letter-spacing:3px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;animation:fadeIn 2s 2s both;z-index:1}
-.scroll-line{width:1px;height:28px;background:linear-gradient(transparent,#fff);animation:scrollAnim 2s infinite}
 
 /* STATS */
 .stats-band{background:var(--dark);display:grid;grid-template-columns:repeat(3,1fr)}
@@ -236,7 +252,11 @@ footer{background:var(--dark);color:rgba(255,255,255,0.55);padding:90px 60px 40p
   .nav-dropdown.open .nav-caret{transform:rotate(180deg)}
   .nav-dropdown-menu a{padding:14px 20px 14px 36px;font-size:14px}
   .nav-cta{margin:12px 20px;text-align:center}
-  .hero{margin-top:76px;height:90vh}
+  .hero{margin-top:76px;height:calc(100vh - 76px);height:calc(100svh - 76px)}
+  .hero-content{padding-bottom:104px}
+  .hf-cap{right:24px;bottom:26px}
+  .hf-ctl{left:24px;bottom:26px}
+  .hf-bars i{width:14px}
   .stats-band{grid-template-columns:1fr 1fr}
   .products-grid{grid-template-columns:1fr}
   .innova-grid{grid-template-columns:1fr}
@@ -280,9 +300,13 @@ footer{background:var(--dark);color:rgba(255,255,255,0.55);padding:90px 60px 40p
 
 <section class="hero">
   <div class="hero-bg">
-    <video class="hero-video" autoplay muted loop playsinline poster="https://airforcespa.it/wp-content/uploads/VIS-Island-Ambiente_pp-3-1920x1426.jpg">
-      <source src="https://airforcespa.it/wp-content/uploads/Airforce-In-EveryBreath-ENG.mp4" type="video/mp4">
-    </video>
+    <div class="hf" id="heroFilm" aria-hidden="true">
+      <img class="hf-shot hf-a on" src="https://airforcespa.it/wp-content/uploads/TATA-150-ambiente-1-1920x1080.jpg" style="object-position:60% 40%" alt="" fetchpriority="high" data-cat="island" data-label="קולטי אי מטבח" data-model="TATA">
+      <img class="hf-shot hf-b" data-src="https://airforcespa.it/wp-content/uploads/F207-intera-BK_VIP-1920x1920.jpg" style="object-position:55% 30%" alt="" data-cat="ceiling" data-label="קולטי תקרה" data-model="F207 EASY UP">
+      <img class="hf-shot hf-c" data-src="https://airforcespa.it/wp-content/uploads/Iconic-ambiente-rev2-1920x1280.jpg" style="object-position:45% 25%" alt="" data-cat="wall" data-label="קולטי קיר" data-model="ICONIC">
+      <img class="hf-shot hf-b" data-src="https://airforcespa.it/wp-content/uploads/Sintesi-AmbFrontView-1-1920x1365.jpg" style="object-position:85% 75%" alt="" data-cat="innova" data-label="כיריים משולבות קולט" data-model="INNOVA SINTESI">
+      <img class="hf-shot hf-a" data-src="https://airforcespa.it/wp-content/uploads/Air_Force_BACCO_60_Amb_pp-1-1920x1365.jpg" style="object-position:25% 60%" alt="" data-cat="wine" data-label="מקררי יין" data-model="BACCO 60">
+    </div>
     <div class="hero-overlay"></div>
   </div>
   <div class="hero-content">
@@ -292,7 +316,8 @@ footer{background:var(--dark);color:rgba(255,255,255,0.55);padding:90px 60px 40p
       <a href="#contact" class="btn-outline-w">קבל הצעת מחיר</a>
     </div>
   </div>
-  <div class="hero-scroll"><span>גלול</span><div class="scroll-line"></div></div>
+  <a class="hf-cap" id="hfCap" href="#products"><span id="hfLabel">קולטי אי מטבח</span><bdi id="hfModel" dir="ltr">TATA</bdi></a>
+  <div class="hf-ctl"><button type="button" id="hfPause" aria-label="השהיית הסרטון"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path id="hfIcon" d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button><div class="hf-bars" id="hfBars"><i></i><i></i><i></i><i></i><i></i></div></div>
 </section>
 
 <div class="stats-band">
@@ -1234,6 +1259,38 @@ window.addEventListener('scroll',()=>{document.getElementById('mainNav').classLi
 function toggleMobileNav(){document.getElementById('navLinks').classList.toggle('open');document.getElementById('navBurger').classList.toggle('open');document.getElementById('navOverlay').classList.toggle('open');}
 function closeMobileNav(){document.getElementById('navLinks').classList.remove('open');document.getElementById('navBurger').classList.remove('open');document.getElementById('navOverlay').classList.remove('open');document.getElementById('navDropdown').classList.remove('open');}
 function toggleDropdown(){document.getElementById('navDropdown').classList.toggle('open');}
+
+// סרטון הפתיחה: כל תמונה נטענת רק לקראת תורה
+(function(){
+  const film=document.getElementById('heroFilm'),shots=[...film.querySelectorAll('.hf-shot')],bars=[...document.querySelectorAll('#hfBars i')];
+  const cap=document.getElementById('hfCap'),btn=document.getElementById('hfPause'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const HOLD=6500;let cur=0,timer=0,left=HOLD,t0=0,user=still,seen=true,busy=false;
+  const load=i=>{const m=shots[i];if(!m.src&&m.dataset.src)m.src=m.dataset.src;return m.decode();};
+  const on=()=>!user&&seen&&!document.hidden;
+  function arm(){clearTimeout(timer);t0=performance.now();timer=setTimeout(next,left);}
+  function sync(){film.classList.toggle('hf-paused',!on());if(on()){if(!busy&&!timer)arm();}else if(timer){clearTimeout(timer);timer=0;left=Math.max(400,left-(performance.now()-t0));}}
+  async function next(){
+    timer=0;busy=true;let n=cur,ok=false;
+    for(let k=0;k<shots.length-1&&!ok;k++){n=(n+1)%shots.length;if(n===cur)break;try{await load(n);ok=true;}catch(e){}}
+    if(ok)show(n);busy=false;left=HOLD;sync();
+  }
+  function show(n){
+    const p=shots[cur],m=shots[n];cur=n;
+    p.classList.remove('on');setTimeout(()=>{if(shots[cur]!==p)p.classList.remove('run');},1700);
+    m.classList.remove('run');void m.offsetWidth;m.classList.add('on','run');
+    bars.forEach((b,i)=>b.classList.toggle('on',i===n));cap.classList.add('out');
+    setTimeout(()=>{document.getElementById('hfLabel').textContent=m.dataset.label;document.getElementById('hfModel').textContent=m.dataset.model;cap.classList.remove('out');},500);
+    if(!still)setTimeout(()=>load((n+1)%shots.length).catch(()=>{}),2500);
+  }
+  cap.addEventListener('click',e=>{e.preventDefault();goToCat(shots[cur].dataset.cat);});
+  btn.addEventListener('click',()=>{user=!user;ui();sync();});
+  function ui(){btn.setAttribute('aria-label',user?'הפעלת הסרטון':'השהיית הסרטון');document.getElementById('hfIcon').setAttribute('d',user?'M2 1l9 5-9 5z':'M2 1h3v10H2zM7 1h3v10H7z');}
+  document.addEventListener('visibilitychange',sync);
+  new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;sync();}).observe(film);
+  bars[0].classList.add('on');ui();
+  const go=()=>{shots[0].classList.add('run');sync();if(!still)setTimeout(()=>load(1).catch(()=>{}),2500);};
+  shots[0].decode().then(go,go);
+})();
 
 const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';}});},{threshold:0.08});
 document.querySelectorAll('.product-card,.innova-card,.stat-item').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(24px)';el.style.transition='opacity 0.6s ease,transform 0.6s ease';io.observe(el);});
